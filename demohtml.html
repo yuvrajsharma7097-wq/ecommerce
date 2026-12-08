@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MentorHub - Personal Mentorship</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8faff;
+    color: #17213c;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 15px #0000000d;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #5146d9;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin: 0 12px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #5146d9;
+}
+
+.btn {
+    background: #5146d9;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.hero {
+    min-height: 570px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    background: linear-gradient(120deg,#f0efff,#e7f3ff);
+}
+
+.hero-content {
+    max-width: 570px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #5146d9;
+}
+
+.hero p {
+    color: #64708b;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero img {
+    width: 43%;
+    max-width: 480px;
+    border-radius: 25px;
+    object-fit: cover;
+}
+
+.tag {
+    color: #5146d9;
+    font-weight: bold;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #78839a;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #17213c0c;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px #5146d922;
+}
+
+.card .emoji {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #778198;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.about {
+    background: #fff;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.about img {
+    width: 45%;
+    border-radius: 20px;
+}
+
+.about-content h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    line-height: 1.9;
+    color: #68738a;
+    margin-bottom: 20px;
+}
+
+.stats {
+    background: #5146d9;
+    color: white;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    text-align: center;
+    gap: 20px;
+}
+
+.stats h2 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.contact {
+    background: #f0efff;
+}
+
+.contact-box {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+}
+
+.contact-box input,
+.contact-box textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.contact-box textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+footer {
+    background: #171d38;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 2;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 25px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+@media(max-width:850px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        padding-top: 20px;
+    }
+
+    nav.active {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 6%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero img {
+        width: 100%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .about img {
+        width: 100%;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MentorHub.</div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#courses">Courses</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn">Get Started</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <div class="tag">YOUR PERSONAL GROWTH PARTNER</div>
+
+        <h1>
+            Learn Better.<br>
+            Grow <span>Faster.</span><br>
+            Achieve More.
+        </h1>
+
+        <p>
+            Get expert guidance for your education, career and
+            business. Learn new skills, discover opportunities
+            and build a successful future with MentorHub.
+        </p>
+
+        <a href="#services" class="btn">Explore Services →</a>
+        <a href="#contact" class="btn" style="background:#17213c">
+            Contact Us
+        </a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900"
+         alt="Mentorship and teamwork">
+</section>
+
+<section id="about" class="about">
+
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900"
+         alt="Students learning">
+
+    <div class="about-content">
+        <div class="tag">ABOUT MENTORHUB</div>
+        <h2>Your Growth Starts With The Right Guidance.</h2>
+
+        <p>
+            MentorHub is a learning and mentorship platform
+            designed to help students, professionals and
+            entrepreneurs reach their goals.
+        </p>
+
+        <p>
+            Our mission is to make quality education,
+            career guidance and business knowledge
+            accessible to everyone.
+        </p>
+
+        <a href="#contact" class="btn">Know More</a>
+    </div>
+</section>
+
+<section id="services">
+
+    <div class="section-title">
+        <h2>What We Offer</h2>
+        <p>Everything you need to grow and succeed.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🎓</div>
+            <h3>Education Guidance</h3>
+            <p>Get learning guidance, study resources and educational support.</p>
+            <a href="#contact" class="btn">Explore</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💼</div>
+            <h3>Business Mentorship</h3>
+            <p>Learn business fundamentals, planning and entrepreneurship.</p>
+            <a href="#contact" class="btn">Explore</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🚀</div>
+            <h3>Career Guidance</h3>
+            <p>Discover career options, skills and professional opportunities.</p>
+            <a href="#contact" class="btn">Explore</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🧠</div>
+            <h3>Personal Mentorship</h3>
+            <p>Get individual guidance to plan your learning and goals.</p>
+            <a href="#contact" class="btn">Explore</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💻</div>
+            <h3>Digital Skills</h3>
+            <p>Learn web development, technology and essential digital skills.</p>
+            <a href="#courses" class="btn">Explore</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📈</div>
+            <h3>Entrepreneurship</h3>
+            <p>Understand startup ideas, business models and planning.</p>
+            <a href="#contact" class="btn">Explore</a>
+        </div>
+
+    </div>
+</section>
+
+<div class="stats">
+    <div>
+        <h2>01</h2>
+        <p>Personal Growth</p>
+    </div>
+    <div>
+        <h2>02</h2>
+        <p>Expert Guidance</p>
+    </div>
+    <div>
+        <h2>03</h2>
+        <p>Better Future</p>
+    </div>
+</div>
+
+<section id="courses">
+
+    <div class="section-title">
+        <h2>Popular Learning Areas</h2>
+        <p>Learn skills that can help you move forward.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🌐</div>
+            <h3>Web Development</h3>
+            <p>Learn HTML, CSS, JavaScript and website development.</p>
+            <a href="#contact" class="btn">Learn More</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🐍</div>
+            <h3>Python Programming</h3>
+            <p>Understand programming fundamentals and Python.</p>
+            <a href="#contact" class="btn">Learn More</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📊</div>
+            <h3>Business Basics</h3>
+            <p>Learn business planning, marketing and management basics.</p>
+            <a href="#contact" class="btn">Learn More</a>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact" class="contact">
+
+    <div class="section-title">
+        <h2>Let's Connect</h2>
+        <p>Tell us about your goals and what you want to learn.</p>
+    </div>
+
+    <div class="contact-box">
+
+        <form onsubmit="sendMessage(event)">
+
+            <input type="text" id="name"
+                   placeholder="Your Name" required>
+
+            <input type="email" id="email"
+                   placeholder="Your Email" required>
+
+            <input type="text" id="subject"
+                   placeholder="What guidance do you need?" required>
+
+            <textarea id="message"
+                      placeholder="Write your message..."
+                      required></textarea>
+
+            <button type="submit" class="btn">
+                Send Message →
+            </button>
+
+        </form>
+
+    </div>
+</section>
+
+<footer>
+    <h2>MentorHub.</h2>
+    <p>Learn • Grow • Achieve</p>
+    <p>© 2026 MentorHub. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("nav").classList.toggle("active");
+}
+
+function sendMessage(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let subject = document.getElementById("subject").value;
+    let message = document.getElementById("message").value;
+
+    let whatsappNumber = "91XXXXXXXXXX";
+
+    let text = `Hello MentorHub!
+Name: ${name}
+Email: ${email}
+Requirement: ${subject}
+Message: ${message}`;
+
+    window.open(
+        "https://wa.me/" + whatsappNumber +
+        "?text=" + encodeURIComponent(text),
+        "_blank"
+    );
+}
+
+</script>
+
+</body>
+</html>
